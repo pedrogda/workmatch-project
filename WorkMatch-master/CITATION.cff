@@ -1,0 +1,29 @@
+cff-version: 1.0.1
+message: Please cite this software using these metadata.
+title: 
+authors:
+  - family-names: Magalhães
+    given-names: Gabriel Mendonça Almeida
+  - family-names: Ramalho
+    given-names: Matheus Gouvêa
+  - family-names: Araújo
+    given-names: Pedro Augusto Gomes de
+  - family-names: Silvério 
+    given-names: Sérgio Manso
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Rodrigues 
+    given-names: Cristiano Neves
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Capanema
+    given-names: Daniel de Oliveira
+keywords:
+  - Estágio
+  - Vagas
+  - Candidaturas
+  - Empresas
+repository-code: 
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2022-07-14

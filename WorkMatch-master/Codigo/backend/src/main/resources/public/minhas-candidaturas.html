@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minhas Candidaturas – Workmatch</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body { background:#f5f6fa; font-family:'Inter',sans-serif; color:#000000; }
+
+    header{
+      background:#fff;
+      border-bottom:1px solid #e2e8f0;
+      box-shadow:0 4px 10px rgba(0,0,0,.03);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      padding:20px 24px;
+    }
+
+    .header-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo h1{
+      color:#ef6c00;
+      font-weight:800;
+      margin:0;
+    }
+
+    nav a{
+      margin:0 12px;
+      text-decoration:none;
+      color:#414141;
+      font-weight:500;
+      transition:color .2s;
+    }
+
+    nav a:hover{
+      color:#ef6c00;
+    }
+
+    main{ padding:40px 20px; }
+
+    .section-header{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin-bottom:24px;
+    }
+
+    .section-header h2{
+      font-size:28px;
+      margin:0;
+      font-weight:700;
+      color:#111827;
+    }
+
+    .section-header p{
+      margin:0;
+      font-size:14px;
+      color:#6b7280;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(310px,1fr));
+      gap:24px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:18px;
+      padding:22px;
+      box-shadow:0 8px 24px rgba(0,0,0,.06);
+      transition:all .25s ease;
+      border:1px solid #f1f5f9;
+      display:flex;
+      flex-direction:column;
+      height:100%;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 16px 40px rgba(0,0,0,.1);
+    }
+
+    .card-header{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:10px;
+    }
+
+    .card-logo{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      object-fit:cover;
+      background:#f1f5f9;
+      border:1px solid #e2e8f0;
+    }
+
+    .card-title{
+      font-weight:700;
+      font-size:18px;
+      margin:0;
+      color:#1e293b;
+    }
+
+    .card-company{
+      font-size:13px;
+      color:#64748b;
+    }
+
+    .card-desc{
+      font-size:14px;
+      color:#475569;
+      margin:10px 0 16px 0;
+      line-height:1.5;
+      min-height:40px;
+    }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:16px;
+    }
+
+    .tag{
+      background:#f1f5f9;
+      padding:4px 18px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:600;
+      color:#334155;
+    }
+
+    .tag.green{ background:#ecfdf5; color:#047857; }
+    .tag.red{ background:#fef2f2; color:#b91c1c; }
+    .tag.blue{ background:#e0f2fe; color:#0369a1; }
+
+    .card-footer{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-top:1px solid #e2e8f0;
+      padding-top:14px;
+      margin-top:auto;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .meta{
+      font-size:12px;
+      color:#6b7280;
+    }
+
+    .btn{
+      background:#ef6c00;
+      color:#fff;
+      padding:8px 14px;
+      border:none;
+      border-radius:10px;
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      transition:all .2s;
+      text-decoration:none;
+      display:inline-block;
+      white-space:nowrap;
+    }
+
+    .btn:hover{ background:#d45f00; }
+
+    .btn-outline-danger{
+      background:transparent;
+      color:#b91c1c;
+      border:1px solid #fecaca;
+    }
+
+    .btn-outline-danger:hover{
+      background:#fee2e2;
+    }
+
+    .actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .empty-message{
+      font-size:14px;
+      color:#6b7280;
+      margin-top:24px;
+      text-align:center;
+    }
+
+    .hidden{ display:none; }
+
+    @media (max-width:768px){
+      .header-content{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <a href="index.html"><h1>WorkMatch</h1></a>
+      </div>
+      <nav>
+        <a href="vagas.html">Vagas</a>
+        <a href="minhas-candidaturas.html" id="linkCandidaturas">Minhas candidaturas</a>
+        <a href="gerenciar-vagas.html">Gerenciar vagas</a>
+        <a href="editar-perfil.html" id="perfilLink">Meu perfil</a>
+        <a href="auth.html" id="authLink">Entrar</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="section-header">
+    <h2>Minhas candidaturas</h2>
+    <p>Acompanhe as vagas às quais você se candidatou.</p>
+  </div>
+
+  <div id="candidaturasContainer" class="grid"></div>
+  <p id="mensagemVazia" class="empty-message hidden">
+    Você ainda não possui candidaturas.
+  </p>
+</main>
+
+<script type="module" src="js/api.js"></script>
+<script>
+  // mesmo esquema do vagas.html para botão Entrar/Sair
+  function isLogged(){
+    return !!localStorage.getItem("token") && !!localStorage.getItem("usuario");
+  }
+
+  (function(){
+    const auth = document.getElementById("authLink");
+    if(isLogged()){
+      auth.textContent = "Sair";
+      auth.href = "javascript:void(0)";
+      auth.onclick = () => {
+        localStorage.clear();
+        location.href = "auth.html";
+      };
+    }
+  })();
+
+  (function(){
+    const lista = document.getElementById("candidaturasContainer");
+    const msg   = document.getElementById("mensagemVazia");
+
+    function getUser(){
+      try { return JSON.parse(localStorage.getItem("usuario")); }
+      catch { return null; }
+    }
+
+    function formatDatePt(iso){
+      if(!iso) return "—";
+      const d = new Date(iso);
+      return isNaN(d) ? "—" :
+        d.toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});
+    }
+
+    function statusTagClass(statusRaw){
+      const s = (statusRaw || "").toLowerCase();
+      if(s.includes("aprov") || s.includes("aceit")) return "tag green";
+      if(s.includes("rejei") || s.includes("neg"))   return "tag red";
+      return "tag blue";
+    }
+
+    async function carregarCandidaturas(){
+      const user = getUser();
+      if(!user || user.tipo !== "estudante"){
+        msg.textContent = "Entre como estudante para ver suas candidaturas.";
+        msg.classList.remove("hidden");
+        lista.innerHTML = "";
+        return;
+      }
+
+      try{
+        const candidaturas = await window.api.listarCandidaturasPorEstudante(user.id_estudante);
+
+        if(!candidaturas || !candidaturas.length){
+          msg.textContent = "Você ainda não possui candidaturas.";
+          msg.classList.remove("hidden");
+          lista.innerHTML = "";
+          return;
+        }
+
+        msg.classList.add("hidden");
+        lista.innerHTML = "";
+
+        for(const c of candidaturas){
+          let vaga = {};
+          try{
+            vaga = await window.api.obterVaga(c.id_vaga);
+          }catch(e){
+            console.error("Erro ao carregar vaga da candidatura", c.id_candidatura, e);
+          }
+
+          const empresa = vaga.nome_empresa || vaga.empresa || "Empresa não informada";
+          const logo    = vaga.logo_url || "https://via.placeholder.com/60x60?text=🏢";
+          const dataFmt = formatDatePt(c.data_candidatura);
+          const status  = c.status || "—";
+
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="card-header">
+              <img src="${logo}" alt="${empresa}" class="card-logo" />
+              <div>
+                <h3 class="card-title">${vaga.titulo || "Vaga sem título"}</h3>
+                <div class="card-company">${empresa}</div>
+              </div>
+            </div>
+
+            <div class="card-desc">
+              Você se candidatou em <strong>${dataFmt}</strong>.
+            </div>
+
+            <div class="tags">
+              <span class="${statusTagClass(status)}">${status}</span>
+            </div>
+
+            <div class="card-footer">
+              <span class="meta"></span>
+              <div class="actions">
+                <a class="btn" href="detalhe-vaga.html?id=${c.id_vaga}">Ver detalhes</a>
+                <button class="btn btn-outline-danger btnCancelar">Cancelar</button>
+              </div>
+            </div>
+          `;
+
+          // detalhes
+          card.querySelector(".btn").onclick = (ev) => {
+            // deixa o href funcionar, mas poderia ser só location.href
+          };
+
+          // cancelar candidatura
+          card.querySelector(".btnCancelar").onclick = async () => {
+            if(!confirm("Deseja cancelar esta candidatura?")) return;
+            try{
+              await window.api.removerCandidatura(c.id_candidatura);
+              card.remove();
+              if(!lista.children.length){
+                msg.textContent = "Você ainda não possui candidaturas.";
+                msg.classList.remove("hidden");
+              }
+            }catch(e){
+              console.error(e);
+              alert(e.message || "Erro ao cancelar a candidatura.");
+            }
+          };
+
+          lista.appendChild(card);
+        }
+
+      }catch(e){
+        console.error(e);
+        msg.textContent = "Erro ao carregar candidaturas.";
+        msg.classList.remove("hidden");
+        lista.innerHTML = "";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", carregarCandidaturas);
+  })();
+</script>
+</body>
+</html>

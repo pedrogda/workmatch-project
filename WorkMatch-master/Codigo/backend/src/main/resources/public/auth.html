@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Cadastro - WorkMatch</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Garante que hidden funcione */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <!-- Logo / título -->
+      <div class="text-center mb-4">
+        <h1 class="auth-title">WorkMatch</h1>
+        <p class="auth-subtitle">Conectando estudantes e oportunidades</p>
+      </div>
+
+      <!-- Tabs login / cadastro -->
+      <div class="auth-tabs mb-3">
+        <button
+          class="btn btn-primary"
+          id="tabLogin"
+          style="flex: 1;"
+          type="button"
+        >
+          Entrar
+        </button>
+        <button
+          class="btn btn-secondary"
+          id="tabRegistro"
+          style="flex: 1;"
+          type="button"
+        >
+          Cadastrar
+        </button>
+      </div>
+
+      <!-- Form login -->
+      <form id="formLogin" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input
+            type="email"
+            id="loginEmail"
+            name="email"
+            required
+            placeholder="seu@email.com"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="loginSenha">Senha</label>
+          <input
+            type="password"
+            id="loginSenha"
+            name="senha"
+            required
+            placeholder="Sua senha"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+      </form>
+
+      <!-- Form registro -->
+      <form id="formRegistro" class="auth-form hidden">
+        <div class="form-group">
+          <label for="registroEmail">Email</label>
+          <input
+            type="email"
+            id="registroEmail"
+            name="email"
+            required
+            placeholder="seu@email.com"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="registroSenha">Senha</label>
+          <input
+            type="password"
+            id="registroSenha"
+            name="senha"
+            required
+            minlength="6"
+            placeholder="Mínimo 6 caracteres"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmarSenha">Confirmar Senha</label>
+          <input
+            type="password"
+            id="confirmarSenha"
+            name="confirmarSenha"
+            required
+            minlength="6"
+            placeholder="Digite novamente"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="tipo">Tipo de Perfil</label>
+          <select id="tipo" name="tipo" required>
+            <option value="">Selecione...</option>
+            <option value="estudante">Estudante</option>
+            <option value="empresa">Empresa</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Criar Conta</button>
+      </form>
+
+      <div class="text-center mt-3">
+        <p style="color: var(--gray-600); font-size: 0.875rem">
+          Ao se cadastrar, você concorda com nossos termos de uso
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

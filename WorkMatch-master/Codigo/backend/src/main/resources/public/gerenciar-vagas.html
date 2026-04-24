@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciar vagas – WorkMatch</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background: #f5f6fa;
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .03);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo h1 {
+      color: #ef6c00;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    nav a {
+      margin: 0 12px;
+      text-decoration: none;
+      color: #475569;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    nav a:hover {
+      color: #ef6c00;
+    }
+
+    main {
+      padding: 32px 20px 40px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .topbar h2 {
+      font-size: 26px;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .topbar p {
+      margin: 4px 0 0;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: #ef6c00;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: #e2e8f0;
+      color: #475569;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px 18px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+      border: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 18px;
+      margin: 0;
+      color: #1e293b;
+    }
+
+    .card-meta {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-status-aberta {
+      background: #ecfdf3;
+      color: #15803d;
+    }
+
+    .badge-status-fechada {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .badge-modalidade {
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-left: 4px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: #475569;
+      margin: 4px 0 8px;
+      line-height: 1.4;
+      flex-grow: 1;
+    }
+
+    .card-footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+    }
+
+    .salary {
+      font-weight: 600;
+      color: #b45309;
+      font-size: 14px;
+    }
+
+    .empty {
+      color: #64748b;
+      padding: 12px 0;
+      font-size: 14px;
+    }
+
+    /* Modais */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .25);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal {
+      width: min(720px, 92vw);
+      max-height: 90vh;
+      overflow: auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+      position: relative;
+    }
+
+    .modal header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      margin: -22px -22px 16px;
+      padding: 16px 22px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .modal h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-grid .full {
+      grid-column: 1/-1;
+    }
+
+    .form-field label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      color: #475569;
+      margin: 6px 0;
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font: inherit;
+      color: #1e293b;
+      background: #fff;
+    }
+
+    .form-field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .modal footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Modal candidatos */
+    #listaCandidatos {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .cand-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cand-main {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .cand-sub {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .cand-extra {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .cand-actions {
+      margin-top: 6px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-inline {
+      font-size: 13px;
+      text-decoration: none;
+      color: #2563eb;
+    }
+
+    .logo-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+
+    .link-inline:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width:600px) {
+      .topbar h2 {
+        font-size: 22px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <h1>
+            <a href="index.html" class="logo-link">WorkMatch</a>
+          </h1>
+        </div>
+
+        <nav>
+          <a href="vagas.html">Vagas</a>
+          <a href="minhas-candidaturas.html">Minhas candidaturas</a>
+          <a href="gerenciar-vagas.html">Gerenciar vagas</a>
+          <a href="editar-perfil.html" id="perfilLink">Meu perfil</a>
+          <a href="auth.html" id="authLink">Entrar</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="topbar">
+      <div>
+        <h2>Gerenciar vagas</h2>
+        <p>Organize, edite e acompanhe as vagas da sua empresa.</p>
+      </div>
+      <div class="actions">
+        <button id="btnNovaVaga" class="btn btn-primary">Nova vaga</button>
+      </div>
+    </div>
+
+    <div id="listaVagasEmpresa" class="grid"></div>
+    <p id="emp-empty" class="empty" style="display:none;">Você ainda não tem vagas cadastradas.</p>
+  </main>
+
+  <!-- Modal Nova / Editar Vaga -->
+  <div class="modal-backdrop" id="modalNovaVaga">
+    <div class="modal">
+      <header>
+        <h3 id="tituloModalVaga">Criar nova vaga</h3>
+        <button id="fecharModal" class="btn btn-outline">Fechar</button>
+      </header>
+
+      <div class="form-grid">
+        <div class="form-field full">
+          <label for="titulo">Título</label>
+          <input id="titulo" placeholder="Ex.: Estágio Backend Java" required />
+        </div>
+
+        <div class="form-field full">
+          <label for="descricao">Descrição</label>
+          <textarea id="descricao" placeholder="Resumo das atividades, requisitos, benefícios..." required></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="modalidade">Modalidade</label>
+          <select id="modalidade">
+            <option value="presencial">Presencial</option>
+            <option value="remota">Remota</option>
+            <option value="hibrida">Híbrida</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="aberta">Aberta</option>
+            <option value="fechada">Fechada</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="salario">Bolsa/Salário (R$)</label>
+          <input id="salario" type="number" step="0.01" min="0" placeholder="Ex.: 1800" />
+        </div>
+
+        <div class="form-field">
+          <label for="validade">Validade (opcional)</label>
+          <input id="validade" type="date" />
+        </div>
+      </div>
+
+      <footer>
+        <button id="cancelar" class="btn btn-outline">Cancelar</button>
+        <button id="salvarVaga" class="btn btn-primary">Salvar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Candidatos -->
+  <div class="modal-backdrop" id="modalCandidatos">
+    <div class="modal">
+      <header>
+        <h3 id="tituloModalCandidatos">Candidatos</h3>
+       
+      </header>
+
+      <div id="listaCandidatos">
+        <!-- preenchido via JS -->
+      </div>
+
+      <footer>
+        <button id="fecharCandidatosFooter" class="btn btn-outline">Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="js/api.js"></script>
+
+  <script>
+    // Navbar simples (troca Entrar por Sair)
+    function isLogged() { return !!localStorage.getItem("token") && !!localStorage.getItem("usuario"); }
+    (function () {
+      const auth = document.getElementById("authLink");
+      if (isLogged()) {
+        auth.textContent = "Sair"; auth.href = "javascript:void(0)";
+        auth.onclick = () => { localStorage.clear(); location.href = "auth.html"; };
+      }
+    })();
+  </script>
+
+  <script type="module" src="js/gerenciar-vagas.js"></script>
+</body>
+
+</html>

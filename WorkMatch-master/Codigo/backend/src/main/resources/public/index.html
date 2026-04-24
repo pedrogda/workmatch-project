@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkMatch - Conquiste seu próximo estágio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #ef6c00;
+      --orange-soft: #ff9800;
+      --bg-body: #f5f6fa;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border-soft: #e2e8f0;
+      --radius-lg: 18px;
+      --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-body);
+      font-family: "Inter", sans-serif;
+      color: var(--text-main);
+    }
+
+    /* HEADER / NAVBAR */
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo h1 {
+      color: var(--orange);
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #4b5563;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: color 0.2s, background 0.2s, transform 0.1s;
+    }
+
+    .nav a:hover {
+      color: var(--orange);
+      background: #fef3c7;
+      transform: translateY(-1px);
+    }
+
+    .nav a.active {
+      background: #fff7ed;
+      color: var(--orange);
+      border: 1px solid #fed7aa;
+    }
+
+    .auth-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(239, 108, 0, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #e65100;
+      box-shadow: 0 10px 24px rgba(230, 81, 0, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--orange);
+      border: 1px solid var(--orange);
+    }
+
+    .btn-outline:hover {
+      background: #fff7ed;
+    }
+
+    #btnSair {
+      min-width: 100px;
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 56px 0 40px;
+      background: radial-gradient(circle at top left, #fff8e1 0, #f5f6fa 40%, #f5f6fa 100%);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 2.4rem;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .hero-highlight {
+      color: var(--orange);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      max-width: 520px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+    }
+
+    .hero-badge {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f97316;
+      background: #fff7ed;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+      border: 1px solid #fed7aa;
+    }
+
+    .hero-right {
+      justify-self: center;
+    }
+
+    .hero-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #e5e7eb;
+      max-width: 360px;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hero-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #fff7ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .hero-card-company {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .hero-card-salary {
+      font-weight: 700;
+      color: var(--orange);
+      font-size: 0.9rem;
+    }
+
+    .hero-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+      margin: 10px 0;
+      color: #6b7280;
+    }
+
+    .hero-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #f3f4f6;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    /* SEÇÃO VAGAS EM DESTAQUE */
+    main {
+      padding: 0 0 40px;
+    }
+
+    .section {
+      padding: 16px 0 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .section-header a {
+      font-size: 0.9rem;
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    .section-header a:hover {
+      text-decoration: underline;
+    }
+
+    .helper-text {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    /* GRID E CARDS (mesma linguagem visual das vagas) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .card-company {
+      font-size: 0.85rem;
+      color: #6b7280;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    
+
+    .salary {
+      font-weight: 700;
+      color: var(--orange);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* em vez de space-between */
+      gap: 12px;
+      /* espaço entre os botões */
+    }
+
+    /* Deixa os dois botões com a mesma largura e texto centralizado */
+    .card-footer .btn {
+      flex: 1;
+      /* mesma largura pros dois */
+      display: inline-flex;
+      /* centralizar o texto */
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+
+    /* Estados de carregamento */
+    #home-loading,
+    #home-error,
+    #home-empty {
+      font-size: 0.9rem;
+    }
+
+    #home-error {
+      color: #b00020;
+    }
+
+    #home-empty {
+      color: #6b7280;
+    }
+
+    /* EMPRESAS EM DESTAQUE */
+    .empresas-destaque {
+      padding: 16px 0 40px;
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .empresas-destaque h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .empresas-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .logo-pill {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #4b5563;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 32px 0 16px;
+      margin-top: 20px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .footer h3,
+    .footer h4 {
+      margin-bottom: 8px;
+      color: #f9fafb;
+    }
+
+    .footer a {
+      display: block;
+      color: #9ca3af;
+      text-decoration: none;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    .footer a:hover {
+      color: #e5e7eb;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1f2937;
+      padding-top: 10px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    /* Ajuste de cor específico dos links (como você tinha) */
+    #minhas-candidaturas,
+    #perfilLink {
+      color: #000000;
+    }
+
+    #minhas-candidaturas:hover,
+    #perfilLink:hover {
+      color: #333333;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .header-content {
+        flex-wrap: wrap;
+      }
+
+      .auth-buttons {
+        order: 3;
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-card {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <h1>WorkMatch</h1>
+        </div>
+
+        <nav class="nav">
+          <a href="vagas.html" class="nav-link">Vagas</a>
+          <a href="minhas-candidaturas.html" id="minhas-candidaturas" class="nav-link">Minhas candidaturas</a>
+          <a href="gerenciar-vagas.html" class="nav-link">Gerenciar vagas</a>
+          <a href="editar-perfil.html" id="perfilLink" class="nav-link">Meu perfil</a>
+          <a href="#contato" class="nav-link">Contato</a>
+        </nav>
+
+        <div class="auth-buttons">
+          <a href="auth.html" class="btn btn-outline">Entrar</a>
+          <a href="auth.html?mode=signup" class="btn btn-primary">Cadastrar</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <div class="hero-badge">
+              🔍 Plataforma de estágios focada em você
+            </div>
+            <h1 class="hero-title">
+              Conecte-se ao <span class="hero-highlight">estágio ideal</span> para o seu futuro.
+            </h1>
+            <p class="hero-subtitle">
+              O WorkMatch aproxima estudantes e empresas de forma simples, rápida e inteligente.
+              Descubra vagas alinhadas ao seu curso, perfil e objetivos.
+            </p>
+
+            <div class="hero-cta">
+              <a href="vagas.html" class="btn btn-primary">Ver vagas</a>
+              <a href="auth.html" class="btn btn-outline">Entrar</a>
+            </div>
+
+            <div class="hero-meta">
+              <span>✅ Empresas verificadas</span>
+              <span>🎓 Foco em estudantes</span>
+              <span>⚡ Candidatura em poucos cliques</span>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-card">
+              <div class="hero-card-header">
+                <div class="hero-avatar">🏢</div>
+                <div>
+                  <div class="hero-card-title">Estágio em Desenvolvimento</div>
+                  <div class="hero-card-company">Empresa de Tecnologia • Remoto</div>
+                </div>
+                <div class="hero-card-salary">R$ 1.500 / mês</div>
+              </div>
+              <div class="hero-card-meta">
+                <span class="hero-pill">Frontend · React</span>
+                <span class="hero-pill">20h semanais</span>
+                <span class="hero-pill">Início imediato</span>
+              </div>
+              <div class="hero-card-footer">
+                <span style="font-size:0.8rem; color:#6b7280;">Exemplo de vaga que você encontra aqui.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VAGAS EM DESTAQUE -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Vagas em destaque</h2>
+            <p class="helper-text">
+              Uma prévia das oportunidades disponíveis no WorkMatch.
+            </p>
+          </div>
+          <a href="vagas.html">Ver todas as vagas →</a>
+        </div>
+
+        <div id="home-loading" style="margin: 18px 0; display: none;">Carregando vagas…</div>
+        <div id="home-error" style="margin: 18px 0; display: none;"></div>
+        <div id="home-empty" style="margin: 18px 0; display: none;">Nenhuma vaga encontrada.</div>
+
+        <div id="home-featured" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- EMPRESAS EM DESTAQUE -->
+    <section class="empresas-destaque">
+      <div class="container">
+        <h2>Empresas em destaque</h2>
+        <div id="empresas-ativas" class="empresas-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contato">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>WorkMatch</h3>
+          <p>Conectando talentos com oportunidades de estágio.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Links Rápidos</h4>
+          <a href="vagas.html">Vagas</a>
+          <a href="auth.html">Para Empresas</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <div class="footer-section">
+          <h4>Contato</h4>
+          <p>contato@workmatch.com</p>
+          <p>(11) 99999-9999</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 WorkMatch. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS ORIGINAIS -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/header-auth.js"></script>
+
+  <!-- Ajuste de hero com login (mantendo sua lógica) -->
+  <script>
+    (function () {
+      const token = localStorage.getItem('token');
+      let usuario = null;
+      try {
+        usuario = JSON.parse(localStorage.getItem('usuario') || 'null');
+      } catch {
+        usuario = null;
+      }
+
+      const tipo = usuario?.tipo || usuario?.perfil || usuario?.role;
+
+      const heroEntrar = document.querySelector('.hero a[href*="auth"]');
+      const heroVerVagas = document.querySelector('.hero a[href*="vagas"]');
+
+      if (token && usuario) {
+        if (heroEntrar) heroEntrar.style.display = "none";
+
+        if (heroVerVagas) {
+          heroVerVagas.textContent =
+            String(tipo).toLowerCase() === "empresa"
+              ? "Minhas vagas"
+              : "Minhas candidaturas";
+          heroVerVagas.href =
+            String(tipo).toLowerCase() === "empresa"
+              ? "gerenciar-vagas.html"
+              : "minhas-candidaturas.html";
+        }
+      } else {
+        if (heroEntrar) heroEntrar.style.display = "inline-flex";
+        if (heroVerVagas) {
+          heroVerVagas.textContent = "Ver vagas";
+          heroVerVagas.href = "vagas.html";
+        }
+      }
+    })();
+  </script>
+
+  <!-- Ajuste dos botões Entrar/Cadastrar no header -->
+  <script>
+    (function () {
+      const token = localStorage.getItem('token');
+      let usuario = null;
+      try {
+        usuario = JSON.parse(localStorage.getItem('usuario') || 'null');
+      } catch {
+        usuario = null;
+      }
+
+      const authDiv = document.querySelector('.auth-buttons');
+      if (!authDiv) return;
+
+      const btnCadastrar = authDiv.querySelector('a[href*="auth?mode=signup"]');
+
+      if (token && usuario) {
+        if (btnCadastrar) btnCadastrar.style.display = "none";
+
+        authDiv.innerHTML = `
+          <button id="btnSair" class="btn btn-primary">Sair</button>
+        `;
+
+        document.getElementById('btnSair').addEventListener('click', () => {
+          localStorage.clear();
+          location.href = 'auth.html';
+        });
+      } else {
+        if (btnCadastrar) btnCadastrar.style.display = "inline-flex";
+      }
+    })();
+  </script>
+</body>
+
+</html>

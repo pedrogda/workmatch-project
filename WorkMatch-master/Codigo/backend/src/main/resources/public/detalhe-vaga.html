@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes da Vaga – WorkMatch</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #10b981;
+      --bad: #ef4444;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: var(--text);
+      margin: 0;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .03);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 22px;
+      color: #ef6c00;
+    }
+
+    nav a {
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: white;
+      padding: 32px 0 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 8px 0;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .hero .empresa {
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Logo empresa */
+    .empresa-logo {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .empresa-logo img {
+      width: 70px;
+      height: 70px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      background: #f1f5f9;
+    }
+
+    /* Card principal */
+    main {
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+
+    .info-item span {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .info-item strong {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot.ok {
+      background: var(--ok);
+    }
+
+    .dot.bad {
+      background: var(--bad);
+    }
+
+    /* Botão */
+    .cta {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .msg {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back:hover {
+      color: var(--primary);
+    }
+
+    .logo-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .vaga-descricao {
+      margin-bottom: 24px;
+    }
+
+    .vaga-descricao h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .vaga-descricao p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #4b5563;
+      white-space: pre-wrap;
+      /* mantém quebras de linha da descrição */
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <h1>
+          <a href="index.html" class="logo-link">WorkMatch</a>
+        </h1>
+      </div>
+      <nav>
+        <a href="vagas.html">Vagas</a>
+        <a href="minhas-candidaturas.html">Minhas candidaturas</a>
+        <a href="gerenciar-vagas.html">Gerenciar vagas</a>
+        <a href="editar-perfil.html">Meu perfil</a>
+        <a href="auth.html" id="navAuth">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="empresa" id="empresaTop">Carregando empresa...</div>
+    <div class="empresa-logo"><img id="logoEmpresa" src="" alt="Logo da empresa"></div>
+    <h1 id="tituloTop">Carregando vaga...</h1>
+  </section>
+
+<main>
+  <div class="card">
+    <div class="info-item">
+      <span>Status</span>
+      <div class="pill">
+        <span class="dot" id="statusDot"></span>
+        <strong id="status">—</strong>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <span>Modalidade</span>
+      <strong id="modalidade">—</strong>
+    </div>
+
+    <div class="info-item">
+      <span>Data de publicação</span>
+      <strong id="data">—</strong>
+    </div>
+
+    <div class="info-item">
+      <span>Salário</span>
+      <strong id="salario">—</strong>
+    </div>
+
+    <!-- 🔹 NOVO BLOCO: DESCRIÇÃO -->
+    <div class="info-item">
+      <span>Descrição da vaga</span>
+      <p id="descricao">—</p>
+    </div>
+
+    <div class="cta">
+      <button class="btn" id="btnCandidatar">Candidatar-se</button>
+      <span class="msg" id="msg"></span>
+    </div>
+
+    <a href="vagas.html" class="back">⬅ Voltar para lista de vagas</a>
+  </div>
+</main>
+
+
+
+
+  <script type="module" src="js/api.js"></script>
+  <script src="js/detalhe-vaga.js"></script>
+</body>
+
+</html>
